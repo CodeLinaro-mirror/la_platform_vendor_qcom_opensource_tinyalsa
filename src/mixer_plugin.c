@@ -461,8 +461,9 @@ int mixer_plugin_open(unsigned int card, void **data,
     dlerror();
     plug_data->ops = dlsym(dl_hdl, "mixer_plugin_ops");
     if (!plug_data->ops) {
+        const char *err = dlerror();
         fprintf(stderr, "%s: dlsym open fn failed: %s\n",
-                __func__, dlerror());
+                __func__, err ? err : "");
         goto err_ops;
     }
 
